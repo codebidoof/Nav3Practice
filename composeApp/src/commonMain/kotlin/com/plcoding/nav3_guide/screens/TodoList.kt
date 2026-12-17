@@ -20,7 +20,7 @@ fun TodoListScreen(
     viewModel: TodoListViewModel = viewModel {
         TodoListViewModel()
     },
-    onTodoClick: (String) -> Unit,
+    onTodoClick: (String) -> Unit, // 내비게이션 이벤트를 상위 컴포저블에 전달하기 위한 람다. 클릭한 할 일의 내용을 전달
     modifier: Modifier = Modifier
 ) {
     val todos by viewModel.todos.collectAsStateWithLifecycle()
