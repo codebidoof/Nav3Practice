@@ -1,5 +1,7 @@
 package com.plcoding.nav3_guide.navigation
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -65,6 +67,10 @@ fun NavigationRoot(
             // 뷰 모델을 해당 진입에 맞게 범위 지정
             entry<Route.Auth> {
                 AuthNavigation(
+                    // Auth 화면에는 Scaffold가 없으므로 시스템 바 인셋을 직접 처리
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .safeDrawingPadding(),
                     onLogin = {
                         rootBackStack.remove(Route.Auth)
                         rootBackStack.add(Route.Todo)
