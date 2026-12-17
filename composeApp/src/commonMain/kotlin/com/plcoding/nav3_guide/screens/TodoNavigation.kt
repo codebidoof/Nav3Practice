@@ -1,5 +1,8 @@
 package com.plcoding.nav3_guide.screens
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -16,6 +19,7 @@ import com.plcoding.nav3_guide.auth.RegisterScreen
 import com.plcoding.nav3_guide.auth.RegisterViewModel
 import com.plcoding.nav3_guide.auth.SharedAuthViewModel
 import com.plcoding.nav3_guide.navigation.Route
+import com.plcoding.nav3_guide.navigation.TodoNavigationBar
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
@@ -40,30 +44,44 @@ fun TodoNavigation(
         Route.Todo.TodoList
     )
 
-    // 관련 화면의 기능을 위한 백스택을 가지게 된다
-    // 오직 로그인 또는 회원가입 화면 경로만 포함한다
-    NavDisplay(
-        backStack = todoBackStack,
+    Scaffold(
         modifier = modifier,
-        entryProvider = entryProvider {
-            entry<Route.Todo.TodoList> {
-                TodoListScreen(
-                    onTodoClick = {
-                        todoBackStack.add(Route.Todo.TodoDetail(it))
-                    }
-                )
-            }
+        bottomBar = {
+            TodoNavigationBar(
+                selectedKey = Route.Todo.TodoList,
+                onSelectKey = {
+                    //TODO: Select key
+                }
+            )
+        }
+    ) { innerPadding ->
+        // 관련 화면의 기능을 위한 백스택을 가지게 된다
+        // 오직 투두 관련 화면 경로만 포함한다
+        NavDisplay(
+            backStack = todoBackStack,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            entryProvider = entryProvider {
+                entry<Route.Todo.TodoList> {
+                    TodoListScreen(
+                        onTodoClick = {
+                            todoBackStack.add(Route.Todo.TodoDetail(it))
+                        }
+                    )
+                }
 
-            entry<Route.Todo.TodoDetail> { key ->
-                TodoDetailScreen(
-                    todo = key.todo
-                )
+                entry<Route.Todo.TodoDetail> { key ->
+                    TodoDetailScreen(
+                        todo = key.todo
+                    )
 
-            }
-        },
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator()
-        ),
-    )
+                }
+            },
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator()
+            ),
+        )
+    }
 }
