@@ -46,21 +46,37 @@ class NavigationState(
         }
 }
 
+/**
+ * 앱의 내비게이션 상태를 생성하고 기억한다.
+ *
+ * 현재 선택된 최상위 화면과 각 최상위 화면의 독립적인 백스택을 관리한다.
+ * 상태 저장 및 복원을 지원하여 구성 변경이나 프로세스 재생성 이후에도
+ * 기존 내비게이션 상태를 복원할 수 있다.
+ *
+ * @param startRoute 앱 실행 시 처음 표시할 최상위 화면
+ * @param topLevelRoutes 앱에서 사용할 최상위 화면 목록
+ *
+ * @return 현재 선택된 최상위 화면과 각 화면의 백스택을 포함하는 [NavigationState]
+ */
 @Composable
 fun rememberNavigationState(
     startRoute: NavKey,
     topLevelRoutes: Set<NavKey>
 ): NavigationState {
 
+    // 현재 선택된 최상위 탭을 기억
     val topLevelRoute = rememberSerializable(
         startRoute,
         topLevelRoutes,
         configuration = serializersConfig,
-        serializer = MutableStateSerializer(PolymorphicSerializer(NavKey::class))
+        serializer = MutableStateSerializer(
+            PolymorphicSerializer(NavKey::class)
+        )
     ) {
         mutableStateOf(startRoute)
     }
 
+    // 탭마다 독립적인 NavBackStack 생성
     val backStacks = topLevelRoutes.associateWith { key ->
         rememberNavBackStack(
             configuration = serializersConfig,
@@ -68,6 +84,7 @@ fun rememberNavigationState(
         )
     }
 
+    // NavigationState 객체 생성 및 기억
     return remember(startRoute, topLevelRoute) {
         NavigationState(
             startRoute = startRoute,
