@@ -50,7 +50,7 @@ fun NavigationRoot(
         backStack = rootBackStack,
         // 뷰 모델을 특정 내비게이션 항목에 적용하려면 해야 하는 처리
         // 데코레이터 패턴: 특정 동작 추가
-        // NavEnry에 대한 데코레이터 목록 인수. 미리 정의된 데코레이터를 추가하면
+        // NavEntry에 대한 데코레이터 목록 인수. 미리 정의된 데코레이터를 추가하면
         // 백 스택이 제대로 유지되고 뷰 모델의 범위도 적절하게 지정됨
         // rememberViewModelStoreNavEntryDecorator: 뷰 모델이 제대로 스코프 지정되도록 해 줌
         //
