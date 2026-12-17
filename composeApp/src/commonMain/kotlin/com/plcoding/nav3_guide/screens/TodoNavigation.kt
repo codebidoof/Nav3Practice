@@ -1,9 +1,13 @@
 package com.plcoding.nav3_guide.screens
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fitInside
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -71,9 +75,27 @@ fun TodoNavigation(
                     )
                 }
 
-                entry<Route.Todo.TodoDetail> { key ->
+                entry<Route.Todo.TodoFavorites> {
+                    TodoListScreen(
+                        onTodoClick = {
+                            todoBackStack.add(Route.Todo.TodoDetail(it))
+                        }
+                    )
+                }
+
+                entry<Route.Todo.Settings> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Settings")
+                    }
+                }
+
+                entry<Route.Todo.TodoDetail> {
                     TodoDetailScreen(
-                        todo = key.todo
+                        todo = it.todo
                     )
 
                 }
